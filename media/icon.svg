@@ -1,0 +1,57 @@
+<svg width="128" height="128" viewBox="0 0 128 128" role="img" xmlns="http://www.w3.org/2000/svg">
+  <title>Scopes Manager</title>
+  <desc>Scopes Manager VSCode extension logo 128x128</desc>
+
+  <!-- Background card -->
+  <rect x="0" y="0" width="128" height="128" rx="18" fill="#1e2228"/>
+
+  <!-- Folder tab (shifted up ~13px from previous) -->
+  <path d="M22 34 L22 28 Q22 24 26 24 L50 24 Q54 24 56 27 L59 32 L106 32 Q110 32 110 36 L110 88 Q110 92 106 92 L22 92 Q18 92 18 88 L18 36 Q18 32 22 32 Z"
+    fill="#2e3540" opacity="0.85"/>
+
+  <!-- Folder body -->
+  <rect x="18" y="36" width="92" height="56" rx="4" fill="#3a4150" opacity="0.75"/>
+
+  <!-- Tree stem -->
+  <line x1="30" y1="43" x2="30" y2="88" stroke="#5a6880" stroke-width="1.2"/>
+
+  <!-- Root -->
+  <rect x="26" y="41" width="26" height="5" rx="2" fill="#4a9eff" opacity="0.85"/>
+
+  <!-- Branch 1 - in scope -->
+  <line x1="30" y1="52" x2="37" y2="52" stroke="#5a6880" stroke-width="1"/>
+  <rect x="37" y="49" width="52" height="6" rx="2" fill="#a855f7"/>
+
+  <!-- Branch 2 - out -->
+  <line x1="30" y1="62" x2="37" y2="62" stroke="#5a6880" stroke-width="1"/>
+  <rect x="37" y="59" width="40" height="6" rx="2" fill="#2a2f3a"/>
+  <rect x="37" y="59" width="40" height="6" rx="2" fill="none" stroke="#444c5e" stroke-width="0.5"/>
+
+  <!-- Branch 3 - in scope -->
+  <line x1="30" y1="72" x2="37" y2="72" stroke="#5a6880" stroke-width="1"/>
+  <rect x="37" y="69" width="46" height="6" rx="2" fill="#a855f7"/>
+
+  <!-- Branch 4 - out -->
+  <line x1="30" y1="82" x2="37" y2="82" stroke="#5a6880" stroke-width="1"/>
+  <rect x="37" y="79" width="34" height="6" rx="2" fill="#2a2f3a"/>
+  <rect x="37" y="79" width="34" height="6" rx="2" fill="none" stroke="#444c5e" stroke-width="0.5"/>
+
+  <!-- Funnel top-right -->
+  <polygon points="90,39 106,39 99,51 99,58 96,58 96,51" fill="#00d4ff" opacity="0.9"/>
+
+  <!-- Bottom scope rows -->
+  <!-- Row 1 -->
+  <circle cx="23" cy="103" r="3" fill="none" stroke="#a855f7" stroke-width="1.2"/>
+  <circle cx="23" cy="103" r="1.2" fill="#a855f7"/>
+  <rect x="29" y="100" width="14" height="5" rx="2.5" fill="#a855f7" opacity="0.85"/>
+  <rect x="46" y="100" width="20" height="5" rx="2.5" fill="#4a9eff" opacity="0.85"/>
+  <rect x="69" y="100" width="12" height="5" rx="2.5" fill="#a855f7" opacity="0.85"/>
+  <rect x="84" y="100" width="18" height="5" rx="2.5" fill="#4a9eff" opacity="0.85"/>
+
+  <!-- Row 2: indented -->
+  <circle cx="28" cy="115" r="2.5" fill="none" stroke="#4a9eff" stroke-width="1"/>
+  <circle cx="28" cy="115" r="1" fill="#4a9eff"/>
+  <rect x="34" y="112" width="10" height="5" rx="2.5" fill="#00d4ff" opacity="0.7"/>
+  <rect x="47" y="112" width="16" height="5" rx="2.5" fill="#a855f7" opacity="0.6"/>
+  <rect x="66" y="112" width="13" height="5" rx="2.5" fill="#4a9eff" opacity="0.6"/>
+</svg>

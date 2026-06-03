@@ -1,0 +1,249 @@
+{
+  "name": "scopes-manager",
+  "displayName": "Scopes Manager",
+  "description": "Workspace scopes manager for VSCode: Filter Explorer files using inclusion/exclusion glob patterns, with MCP server support.",
+  "version": "1.0.0",
+  "publisher": "abridge",
+  "author": "abridge",
+  "license": "SEE LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alexbridge/abridge-scopes-manager.git"
+  },
+  "homepage": "https://github.com/alexbridge/abridge-scopes-manager",
+  "bugs": {
+    "url": "https://github.com/alexbridge/abridge-scopes-manager/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "vscode",
+    "scopes",
+    "project scopes",
+    "scopes manager",
+    "explorer",
+    "workspace"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "icon": "media/icon.png",
+  "main": "./dist/extension.js",
+  "scripts": {
+    "build": "node esbuild.js",
+    "build:production": "rm -rf dist && node esbuild.js --production",
+    "package": "yes | npx @vscode/vsce package --no-dependencies",
+    "watch": "node esbuild.js --watch",
+    "lint": "npm run format:check && tsc --noEmit",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\""
+  },
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "id": "scopesListView",
+          "name": "Scopes",
+          "icon": "$(telescope)"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "scopesListView",
+        "contents": "No scopes defined yet.\n[Create Scope](command:scopesManager.createScope)"
+      }
+    ],
+    "commands": [
+      {
+        "command": "scopesManager.addToScope",
+        "title": "Add to Scope",
+        "category": "Scopes Manager"
+      },
+      {
+        "command": "scopesManager.removeFromScope",
+        "title": "Remove from Scope",
+        "category": "Scopes Manager"
+      },
+      {
+        "command": "scopesManager.createScope",
+        "title": "Create Scope",
+        "category": "Scopes Manager",
+        "icon": "$(add)"
+      },
+      {
+        "command": "scopesManager.deleteScope",
+        "title": "Delete Scope",
+        "category": "Scopes Manager"
+      },
+      {
+        "command": "scopesManager.renameScope",
+        "title": "Rename Scope",
+        "category": "Scopes Manager"
+      },
+      {
+        "command": "scopesManager.clearScope",
+        "title": "Clear Scope Patterns",
+        "category": "Scopes Manager"
+      },
+      {
+        "command": "scopesManager.removePatternFromScope",
+        "title": "Remove Pattern",
+        "category": "Scopes Manager"
+      },
+      {
+        "command": "scopesManager.selectScope",
+        "title": "Select Scope",
+        "category": "Scopes Manager"
+      },
+      {
+        "command": "scopesManager.deselectScope",
+        "title": "Clear Scope Filter",
+        "category": "Scopes Manager",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "scopesManager.changeStorage",
+        "title": "Change storage (Local/Shared)",
+        "category": "Scopes Manager"
+      },
+      {
+        "command": "scopesManager.installMcpServer",
+        "title": "Install scopes MCP",
+        "category": "Scopes Manager"
+      },
+      {
+        "command": "scopesManager.copyScopeName",
+        "title": "Copy Scope Name",
+        "category": "Scopes Manager",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "scopesManager.switchScope",
+        "title": "Switch Scope",
+        "category": "Scopes Manager"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "scopesManager.addToScope",
+          "group": "scopesManager@1"
+        },
+        {
+          "command": "scopesManager.removeFromScope",
+          "group": "scopesManager@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "scopesManager.selectScope",
+          "when": "false"
+        },
+        {
+          "command": "scopesManager.deselectScope",
+          "when": "false"
+        },
+        {
+          "command": "scopesManager.removePatternFromScope",
+          "when": "false"
+        },
+        {
+          "command": "scopesManager.installMcpServer",
+          "category": "Scopes Manager"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "scopesManager.createScope",
+          "when": "view == scopesListView",
+          "group": "navigation"
+        },
+        {
+          "command": "scopesManager.deselectScope",
+          "when": "view == scopesListView",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "scopesManager.copyScopeName",
+          "when": "view == scopesListView && viewItem == scope",
+          "group": "inline"
+        },
+        {
+          "command": "scopesManager.deleteScope",
+          "when": "view == scopesListView && viewItem == scope",
+          "group": "scopeActions@1"
+        },
+        {
+          "command": "scopesManager.renameScope",
+          "when": "view == scopesListView && viewItem == scope",
+          "group": "scopeActions@2"
+        },
+        {
+          "command": "scopesManager.clearScope",
+          "when": "view == scopesListView && viewItem == scope",
+          "group": "scopeActions@3"
+        },
+        {
+          "command": "scopesManager.changeStorage",
+          "when": "view == scopesListView && viewItem == scope",
+          "group": "scopeActions@4"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "scopesManager.addToScope",
+        "key": "alt+s",
+        "when": "explorerViewletVisible && (filesExplorerFocus || editorFocus)"
+      },
+      {
+        "command": "scopesManager.removeFromScope",
+        "key": "alt+d",
+        "when": "explorerViewletVisible && (filesExplorerFocus || editorFocus)"
+      },
+      {
+        "command": "scopesManager.switchScope",
+        "key": "shift+alt+s"
+      }
+    ],
+    "configuration": {
+      "title": "Scopes Manager",
+      "properties": {
+        "scopesManager.localScopes": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "default": [],
+          "description": "Locally stored scopes (not committed to VCS). Managed automatically by the Scopes Manager."
+        },
+        "scopesManager.managedPatterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "The list of patterns currently managed by the active scope. Managed automatically by the extension."
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.41",
+    "@types/picomatch": "^3.0.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.27.4",
+    "prettier": "^3.8.1",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "picomatch": "^4.0.0"
+  }
+}
