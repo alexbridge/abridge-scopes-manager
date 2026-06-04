@@ -2,7 +2,7 @@
   "name": "scopes-manager",
   "displayName": "Scopes Manager",
   "description": "Workspace scopes manager for VSCode: Filter Explorer files using inclusion/exclusion glob patterns, with MCP server support.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "abridge",
   "author": "abridge",
   "license": "SEE LICENSE",

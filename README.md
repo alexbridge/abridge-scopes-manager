@@ -4,13 +4,13 @@
 
 # Scopes Manager
 
-> Workspace scopes manager for VS Code: Filter Explorer files using inclusion/exclusion glob patterns, with Model Context Protocol (MCP) server support.
+> Scopes manager for VS Code: inspired by Jetbrains "Scopes". Filter Explorer files using inclusion/exclusion glob patterns, with Model Context Protocol (MCP) server support.
 
 <p align="center">
-<img src="media/vscode-file-explorer.demo.gif" alt="File Explorer Tools"/>
+<img src="media/demo.gif" alt="Scopes Manager" width="600"/>
 </p>
 
-Inspired by IntelliJ's Scopes Manager, this extension allows you to bookmark a subset of files and folders, and focus on them by filtering out everything else from the native VS Code File Explorer.
+Inspired by IntelliJ's Scopes Managern plugin. This extension allows you to bookmark a subset of files and folders, and focus on them by filtering out everything else from the native VS Code File Explorer, but preserving global search over whole project.
 
 ## Features
 
@@ -64,10 +64,10 @@ Keybindings are active when the File Explorer or an Editor is focused.
 
 Scopes Manager supports two storage modes so you can keep personal scopes private while sharing team scopes via version control.
 
-| Type | Storage | Committed to VCS | Use case |
-| ---- | ------- | ---------------- | -------- |
-| **Shared** | `.vscode/scopes.json` | ✅ Yes | Team-wide scopes, checked into git |
-| **Local** | VS Code settings (`scopesManager.localScopes`) | ❌ No | Personal/temporary scopes, machine-only |
+| Type       | Storage                                        | Committed to VCS | Use case                                |
+| ---------- | ---------------------------------------------- | ---------------- | --------------------------------------- |
+| **Shared** | `.vscode/scopes.json`                          | ✅ Yes            | Team-wide scopes, checked into git      |
+| **Local**  | VS Code settings (`scopesManager.localScopes`) | ❌ No             | Personal/temporary scopes, machine-only |
 
 When you create a scope, you choose whether it is shared or local. Shared scopes are available to all teammates who open the same workspace. Local scopes are stored in your user/workspace settings and never leave your machine.
 
@@ -93,3 +93,11 @@ For manual configuration (e.g., in Claude Desktop), use:
 - **Command**: `node`
 - **Arguments**: `path/to/extension/tools/mcp-scopes/server.js`
 - **CWD**: Your project root directory
+
+---
+
+## BOM (Bill of Materials)
+
+| Package | Version | Purpose |
+| ------- | ------- | ------- |
+| [picomatch](https://github.com/micromatch/picomatch) | `^4.0.0` | Glob pattern matching — evaluates whether files match the patterns defined in each scope |
