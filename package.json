@@ -1,8 +1,8 @@
 {
   "name": "scopes-manager",
   "displayName": "Scopes Manager",
-  "description": "Workspace scopes manager for VSCode: Filter Explorer files using inclusion/exclusion glob patterns, with MCP server support.",
-  "version": "1.0.1",
+  "description": "Scopes Manager with MCP support: inspired by JetBrains (IntelliJ IDEA) \"Scopes\". Filter Explorer files using inclusion/exclusion glob patterns, with Model Context Protocol (MCP) server support",
+  "version": "1.1.0",
   "publisher": "abridge",
   "author": "abridge",
   "license": "SEE LICENSE",
@@ -36,7 +36,7 @@
   "scripts": {
     "build": "node esbuild.js",
     "build:production": "rm -rf dist && node esbuild.js --production",
-    "package": "yes | npx @vscode/vsce package --no-dependencies",
+    "package": "npm run build:production && yes | npx @vscode/vsce package --no-dependencies",
     "watch": "node esbuild.js --watch",
     "lint": "npm run format:check && tsc --noEmit",
     "format": "prettier --write \"src/**/*.ts\"",

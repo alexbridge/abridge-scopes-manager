@@ -4,13 +4,13 @@
 
 # Scopes Manager
 
-> Scopes manager for VS Code: inspired by Jetbrains "Scopes". Filter Explorer files using inclusion/exclusion glob patterns, with Model Context Protocol (MCP) server support.
+> Scopes Manager with MCP support: inspired by JetBrains (IntelliJ IDEA) "Scopes". Filter Explorer files using inclusion/exclusion glob patterns, with Model Context Protocol (MCP) server support.
 
 <p align="center">
 <img src="media/demo.gif" alt="Scopes Manager" width="600"/>
 </p>
 
-Inspired by IntelliJ's Scopes Managern plugin. This extension allows you to bookmark a subset of files and folders, and focus on them by filtering out everything else from the native VS Code File Explorer, but preserving global search over whole project.
+Inspired by IntelliJ's Scopes Manager plugin. This extension allows you to bookmark a subset of files and folders, and focus on them by filtering out everything else from the native VS Code File Explorer, but preserving global search over the whole project.
 
 ## Features
 
