@@ -2,7 +2,7 @@
   "name": "scopes-manager",
   "displayName": "Scopes Manager",
   "description": "Scopes Manager with MCP support: inspired by JetBrains (IntelliJ IDEA) \"Scopes\". Filter Explorer files using inclusion/exclusion glob patterns, with Model Context Protocol (MCP) server support",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "publisher": "abridge",
   "author": "abridge",
   "license": "SEE LICENSE",
@@ -239,7 +239,7 @@
     "@types/node": "^20.19.41",
     "@types/picomatch": "^3.0.0",
     "@types/vscode": "^1.85.0",
-    "esbuild": "^0.27.4",
+    "esbuild": "^0.28.1",
     "prettier": "^3.8.1",
     "typescript": "^5.3.0"
   },
