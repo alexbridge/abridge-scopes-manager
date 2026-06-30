@@ -9,7 +9,8 @@ All notable changes to the "scopes-manager" extension will be documented in this
 - Status bar item shows the active scope as `Local / <name>` or `Shared / <name>`.
 - Status bar item uses the warning background when a scope is active.
 - Clicking the status bar item runs `scopesManager.switchScope`.
-- Startup migration normalizes workspace-folder prefixes in scope patterns and drop duplicates.
+- Startup migration normalizes workspace-folder prefixes in scope patterns.
+- Startup migration drops duplicate patterns.
 
 ### Changed
 
@@ -19,5 +20,6 @@ All notable changes to the "scopes-manager" extension will be documented in this
 
 - Editing the active scope's patterns re-applies `files.exclude` immediately.
 - Switching to a scope spanning multiple folders auto-expands a folder.
+- Switching to a scope with stale path prefixes auto-expands a folder.
 
 ## [1.0.0] - Initial Release
